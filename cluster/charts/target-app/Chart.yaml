@@ -1,0 +1,6 @@
+apiVersion: v2
+name: target-app
+description: 3-tier e-commerce target workload for KubeSRE-Gym (api-gateway, order-service, postgres, redis)
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

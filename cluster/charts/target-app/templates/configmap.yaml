@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: order-service-config
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: order-service
+    managed-by: kubesre-gym
+data:
+  DB_POOL_SIZE: {{ .Values.orderService.config.dbPoolSize | quote }}
+  MEM_LEAK_ENABLED: {{ .Values.orderService.config.memLeakEnabled | quote }}
+  MEM_LEAK_MB_PER_REQ: {{ .Values.orderService.config.memLeakMbPerReq | quote }}
+  WORKING_SET_MB: {{ .Values.orderService.config.workingSetMb | quote }}
+  FAULT_BAD_ROLLOUT: {{ .Values.orderService.config.faultBadRollout | quote }}

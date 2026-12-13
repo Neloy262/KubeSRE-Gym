@@ -1,0 +1,23 @@
+id: S6_NET_POLICY
+name: NetworkPolicy Blocking Redis
+split: test
+description: A restrictive NetworkPolicy blocks egress from order-service to redis, triggering session lookup timeouts, high p95 latency, and 5xx errors.
+expected_remediation:
+  - restore_network_policy()
+base_rps: 100.0
+sla:
+  tau_latency_ms: 250.0
+  tau_error_rate: 0.02
+  sustained_healthy_windows: 3
+  max_episode_steps: 20
+rewards:
+  w_sla: 1.0
+  w_cost: 0.1
+  w_churn: 0.05
+  r_resolve: 10.0
+  p_unsafe: 5.0
+faults:
+  - kind: network_policy_block
+    target_service: order-service
+    blocked_dependency: redis
+    onset_step: 0

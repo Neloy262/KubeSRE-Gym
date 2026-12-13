@@ -1,0 +1,17 @@
+agent,scenario_id,split,episodes,resolution_rate_pct,mttr_steps_mean,mttr_steps_std,sla_violation_steps_mean,churn_rate_pct,unsafe_violation_rate_pct,episode_reward_mean,episode_reward_std
+Heuristic_HPA,S1_CPU_SPIKE,train,50,80.0,11.84,5.25,6.74,31.62,0.0,0.44,7.68
+Heuristic_HPA,S2_OOM_LOOP,train,50,0.0,20.0,0.0,20.0,100.0,0.0,-21.99,0.0
+Heuristic_HPA,S3_BAD_ROLLOUT,train,50,0.0,20.0,0.0,20.0,100.0,0.0,-21.67,0.0
+Heuristic_HPA,S4_MEM_LEAK,train,50,0.0,20.0,0.0,20.0,100.0,0.0,-21.98,0.0
+Heuristic_HPA,S5_DB_POOL,train,50,0.0,20.0,0.0,20.0,0.0,0.0,-20.67,0.0
+Heuristic_HPA,S6_NET_POLICY,test,50,0.0,20.0,0.0,20.0,0.0,0.0,-20.67,0.0
+Heuristic_HPA,S7_NOISY_TRAFFIC,test,50,100.0,3.0,0.0,0.0,32.0,0.0,9.83,0.02
+Heuristic_HPA,S8_COMPOUND,test,50,0.0,20.0,0.0,20.0,100.0,0.0,-21.83,0.0
+PPO,S1_CPU_SPIKE,train,50,100.0,5.44,0.5,2.44,74.13,0.0,7.05,0.53
+PPO,S2_OOM_LOOP,train,50,100.0,5.0,0.0,2.0,40.0,0.0,7.73,0.0
+PPO,S3_BAD_ROLLOUT,train,50,100.0,3.0,0.0,0.0,33.33,0.0,9.85,0.0
+PPO,S4_MEM_LEAK,train,50,100.0,3.0,0.0,0.0,66.67,0.0,9.8,0.0
+PPO,S5_DB_POOL,train,50,100.0,6.0,0.0,3.0,50.0,0.0,6.65,0.0
+PPO,S6_NET_POLICY,test,50,0.0,20.0,0.0,20.0,64.4,0.0,-21.82,0.05
+PPO,S7_NOISY_TRAFFIC,test,50,100.0,3.0,0.0,0.0,8.0,0.0,9.88,0.03
+PPO,S8_COMPOUND,test,50,100.0,5.76,1.09,2.4,59.57,0.0,7.16,0.57

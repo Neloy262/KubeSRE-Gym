@@ -1,0 +1,91 @@
+# Strict RBAC isolation for KubeSRE-Gym anti-reward-hacking guardrails.
+# 1. The agent ServiceAccount (`kubesre-agent`) lives inside `target-app` and is
+#    strictly scoped by a namespaced Role to non-destructive mutations inside
+#    `target-app` ONLY. It has ZERO permissions in `sre-verifier` or `kube-system`,
+#    and cannot delete Deployments, Services, or Pods.
+# 2. Prometheus runs in `sre-verifier` with read-only discovery permissions.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kubesre-agent
+  namespace: {{ .Values.targetNamespace }}
+  labels:
+    managed-by: kubesre-gym
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: kubesre-agent-role
+  namespace: {{ .Values.targetNamespace }}
+  labels:
+    managed-by: kubesre-gym
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments", "deployments/scale"]
+    resourceNames: ["api-gateway", "order-service"]
+    verbs: ["get", "list", "watch", "patch", "update"]
+  - apiGroups: ["apps"]
+    resources: ["replicasets"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["order-service-config"]
+    verbs: ["get", "list", "patch", "update"]
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "events"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["networkpolicies"]
+    verbs: ["get", "list", "watch", "delete", "create", "update", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: kubesre-agent-binding
+  namespace: {{ .Values.targetNamespace }}
+  labels:
+    managed-by: kubesre-gym
+subjects:
+  - kind: ServiceAccount
+    name: kubesre-agent
+    namespace: {{ .Values.targetNamespace }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: kubesre-agent-role
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: prometheus-verifier
+  namespace: {{ .Values.verifierNamespace }}
+  labels:
+    managed-by: kubesre-gym
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: kubesre-prometheus-reader
+  labels:
+    managed-by: kubesre-gym
+rules:
+  - apiGroups: [""]
+    resources: ["nodes", "nodes/proxy", "nodes/metrics", "services", "endpoints", "pods"]
+    verbs: ["get", "list", "watch"]
+  - nonResourceURLs: ["/metrics"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: kubesre-prometheus-reader-binding
+  labels:
+    managed-by: kubesre-gym
+subjects:
+  - kind: ServiceAccount
+    name: prometheus-verifier
+    namespace: {{ .Values.verifierNamespace }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: kubesre-prometheus-reader

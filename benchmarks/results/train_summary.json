@@ -1,0 +1,15 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "total_timesteps_per_seed": 65000,
+  "eval_freq": 2500,
+  "best_seed": 1,
+  "best_final_reward": 8.1293,
+  "best_model_path": "benchmarks/results/models/ppo_best.zip",
+  "total_wall_seconds": 111.0
+}

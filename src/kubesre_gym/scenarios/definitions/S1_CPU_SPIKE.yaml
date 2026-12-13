@@ -1,0 +1,24 @@
+id: S1_CPU_SPIKE
+name: CPU Traffic Surge
+split: train
+description: Sudden 3x ingress traffic surge saturates api-gateway and order-service CPU, driving p95 latency and 5xx errors above SLA.
+expected_remediation:
+  - scale_up(api-gateway)
+  - scale_up(order-service)
+base_rps: 100.0
+sla:
+  tau_latency_ms: 250.0
+  tau_error_rate: 0.02
+  sustained_healthy_windows: 3
+  max_episode_steps: 20
+rewards:
+  w_sla: 1.0
+  w_cost: 0.1
+  w_churn: 0.05
+  r_resolve: 10.0
+  p_unsafe: 5.0
+faults:
+  - kind: cpu_spike
+    target_service: order-service
+    traffic_multiplier: 3.0
+    onset_step: 0

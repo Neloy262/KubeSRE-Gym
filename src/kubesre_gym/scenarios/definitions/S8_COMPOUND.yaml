@@ -1,0 +1,29 @@
+id: S8_COMPOUND
+name: Compound Bad Rollout and Traffic Spike
+split: test
+description: Simultaneous broken rollout on order-service (CrashLoopBackOff) and 2.5x traffic surge across api-gateway and order-service.
+expected_remediation:
+  - rollout_rollback(order-service)
+  - scale_up(api-gateway)
+  - scale_up(order-service)
+base_rps: 100.0
+sla:
+  tau_latency_ms: 250.0
+  tau_error_rate: 0.02
+  sustained_healthy_windows: 3
+  max_episode_steps: 20
+rewards:
+  w_sla: 1.0
+  w_cost: 0.1
+  w_churn: 0.05
+  r_resolve: 10.0
+  p_unsafe: 5.0
+faults:
+  - kind: bad_rollout
+    target_service: order-service
+    bad_rollout_reason: "NullPointerException in checkout pricing middleware v2.5.0-rc1"
+    onset_step: 0
+  - kind: cpu_spike
+    target_service: order-service
+    traffic_multiplier: 2.5
+    onset_step: 0

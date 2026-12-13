@@ -1,0 +1,7 @@
+scenario_id,split,seed,resolved,mttr_steps,sla_violation_steps,churn_rate,non_noop_actions,unsafe_violations,episode_reward,agent,backend
+S2_OOM_LOOP,train,1000,0,20,20,1.0,20,0,-21.666666666666668,Heuristic_HPA,k8s_live
+S3_BAD_ROLLOUT,train,1000,0,20,20,1.0,20,0,-21.666666666666668,Heuristic_HPA,k8s_live
+S7_NOISY_TRAFFIC,test,1000,1,12,9,0.0,0,0,0.5999999999999996,Heuristic_HPA,k8s_live
+S2_OOM_LOOP,train,1000,1,13,10,0.8461538461538461,11,0,-1.3333333333333357,PPO,k8s_live
+S3_BAD_ROLLOUT,train,1000,1,14,11,0.8571428571428571,12,0,-2.450000000000003,PPO,k8s_live
+S7_NOISY_TRAFFIC,test,1000,1,3,0,0.3333333333333333,1,0,9.825000000000001,PPO,k8s_live

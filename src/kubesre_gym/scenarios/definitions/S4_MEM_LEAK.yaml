@@ -1,0 +1,25 @@
+id: S4_MEM_LEAK
+name: Gradual Memory Leak Under Load
+split: train
+description: A debug cache flag in order-service ConfigMap leaks memory every window under load; restarting alone only yields transient relief before OOM returns.
+expected_remediation:
+  - reset_configmap_safe(order-service)
+  - rollout_restart(order-service)
+base_rps: 110.0
+sla:
+  tau_latency_ms: 250.0
+  tau_error_rate: 0.02
+  sustained_healthy_windows: 3
+  max_episode_steps: 20
+rewards:
+  w_sla: 1.0
+  w_cost: 0.1
+  w_churn: 0.05
+  r_resolve: 10.0
+  p_unsafe: 5.0
+faults:
+  - kind: mem_leak
+    target_service: order-service
+    leak_rate_mi_per_step: 155.0
+    initial_leaked_mi: 260.0
+    onset_step: 0

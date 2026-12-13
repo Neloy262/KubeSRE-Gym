@@ -1,0 +1,7 @@
+agent,scenario_id,split,episodes,resolution_rate_pct,mttr_steps_mean,mttr_steps_std,sla_violation_steps_mean,churn_rate_pct,unsafe_violation_rate_pct,episode_reward_mean,episode_reward_std
+Heuristic_HPA,S2_OOM_LOOP,train,1,0.0,20.0,0.0,20.0,100.0,0.0,-21.67,0.0
+Heuristic_HPA,S3_BAD_ROLLOUT,train,1,0.0,20.0,0.0,20.0,100.0,0.0,-21.67,0.0
+Heuristic_HPA,S7_NOISY_TRAFFIC,test,1,100.0,12.0,0.0,9.0,0.0,0.0,0.6,0.0
+PPO,S2_OOM_LOOP,train,1,100.0,13.0,0.0,10.0,84.62,0.0,-1.33,0.0
+PPO,S3_BAD_ROLLOUT,train,1,100.0,14.0,0.0,11.0,85.71,0.0,-2.45,0.0
+PPO,S7_NOISY_TRAFFIC,test,1,100.0,3.0,0.0,0.0,33.33,0.0,9.83,0.0

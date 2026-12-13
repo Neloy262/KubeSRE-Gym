@@ -1,0 +1,6 @@
+apiVersion: v2
+name: monitoring
+description: Prometheus monitoring and strict RBAC isolation manifests for KubeSRE-Gym sre-verifier namespace
+type: application
+version: 0.1.0
+appVersion: "2.52.0"

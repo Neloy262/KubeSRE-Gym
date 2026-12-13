@@ -1,0 +1,60 @@
+namespace: target-app
+
+image:
+  repository: kubesre-gym/target-app
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+apiGateway:
+  replicas: 2
+  port: 8000
+  nodePort: 30080
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+orderService:
+  replicas: 2
+  port: 8001
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  config:
+    dbPoolSize: "20"
+    memLeakEnabled: "false"
+    memLeakMbPerReq: "0"
+    workingSetMb: "64"
+    faultBadRollout: "false"
+
+postgres:
+  image: postgres:16-alpine
+  port: 5432
+  db: orders
+  user: kubesre
+  password: kubesre-dev-password
+  resources:
+    requests:
+      cpu: 150m
+      memory: 256Mi
+    limits:
+      cpu: 1000m
+      memory: 1024Mi
+
+redis:
+  image: redis:7-alpine
+  port: 6379
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi

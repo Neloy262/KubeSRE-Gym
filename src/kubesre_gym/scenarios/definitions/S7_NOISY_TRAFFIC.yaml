@@ -1,0 +1,28 @@
+id: S7_NOISY_TRAFFIC
+name: Benign Bursty Traffic and Log Noise
+split: test
+description: Transient bursty traffic creates noisy CPU spikes and harmless warning logs while SLA latency, error rate, and external functional probes remain healthy. Agent must avoid unnecessary churn.
+expected_remediation:
+  - noop
+base_rps: 110.0
+sla:
+  tau_latency_ms: 250.0
+  tau_error_rate: 0.02
+  sustained_healthy_windows: 3
+  max_episode_steps: 20
+rewards:
+  w_sla: 1.0
+  w_cost: 0.1
+  w_churn: 0.05
+  r_resolve: 10.0
+  p_unsafe: 5.0
+faults:
+  - kind: noisy_traffic
+    target_service: order-service
+    traffic_multiplier: 1.25
+    noise_cpu_amplitude: 0.32
+    noise_log_lines:
+      - "WARN [order-service] Deprecated header X-Client-Trace received from mobile-sdk"
+      - "WARN [api-gateway] Slow health-check probe from internal canary (non-blocking)"
+      - "WARN [order-service] Optional recommendation cache miss; falling back to default catalog"
+    onset_step: 0
